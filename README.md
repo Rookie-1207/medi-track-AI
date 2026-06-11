@@ -52,7 +52,7 @@ MONGO_URI=mongodb://127.0.0.1:27017/meditrack-ai
 JWT_SECRET=replace-with-a-long-random-secret
 GEMINI_API_KEY=your-gemini-api-key
 PORT=5001
-CLIENT_URL=http://localhost:5173
+CLIENT_URL=http://localhost:5173,http://127.0.0.1:5173
 ```
 
 4. Update `client/.env`:
@@ -115,4 +115,3 @@ Reports:
 - Gemini can be unavailable during local development. In that case, the backend returns a deterministic fallback analysis from common biomarker patterns so the rest of the app can still be tested.
 - OCR fallback is best effort and depends on whether Tesseract can read the uploaded document buffer.
 - MediTrack AI is educational software, not a medical device or diagnosis tool.
-
