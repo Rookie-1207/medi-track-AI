@@ -1,4 +1,4 @@
-const pdfParse = require("pdf-parse");
+const { PDFParse } = require("pdf-parse");
 const tesseract = require("tesseract.js");
 
 const cleanText = (text = "") =>
@@ -9,7 +9,9 @@ const cleanText = (text = "") =>
     .trim();
 
 const extractTextFromPdf = async (buffer) => {
-  const parsed = await pdfParse(buffer);
+  const parser = new PDFParse({ data: buffer });
+  const parsed = await parser.getText();
+  await parser.destroy();
   const text = cleanText(parsed.text);
 
   if (text.length > 80) {
@@ -28,4 +30,3 @@ const extractTextFromPdf = async (buffer) => {
 };
 
 module.exports = { extractTextFromPdf };
-
