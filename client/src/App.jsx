@@ -6,7 +6,7 @@ import DashboardPage from "./pages/DashboardPage.jsx";
 import ReportDetailsPage from "./pages/ReportDetailsPage.jsx";
 import TrendsPage from "./pages/TrendsPage.jsx";
 import UploadPage from "./pages/UploadPage.jsx";
-import { useAuth } from "./state/AuthContext.jsx";
+import { useAuth } from "./state/authContextValue.js";
 
 function App() {
   const { token } = useAuth();
@@ -39,4 +39,3 @@ function App() {
 }
 
 export default App;
-

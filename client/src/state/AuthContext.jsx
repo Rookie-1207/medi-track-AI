@@ -1,7 +1,6 @@
-import { createContext, useContext, useMemo, useState } from "react";
+import { useState } from "react";
 import api from "../api/client";
-
-const AuthContext = createContext(null);
+import { AuthContext } from "./authContextValue.js";
 
 const storedUser = () => {
   try {
@@ -39,13 +38,7 @@ export function AuthProvider({ children }) {
     setUser(null);
   };
 
-  const value = useMemo(
-    () => ({ token, user, register, login, logout }),
-    [token, user]
-  );
+  const value = { token, user, register, login, logout };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
-
-export const useAuth = () => useContext(AuthContext);
-

@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
-import { useAuth } from "../state/AuthContext.jsx";
+import { useAuth } from "../state/authContextValue.js";
 
 const navItems = [
   { to: "/dashboard", label: "Dashboard", icon: Home },
@@ -107,4 +107,3 @@ export default function AppLayout() {
     </div>
   );
 }
-

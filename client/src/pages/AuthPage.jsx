@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import Disclaimer from "../components/Disclaimer.jsx";
-import { useAuth } from "../state/AuthContext.jsx";
+import { useAuth } from "../state/authContextValue.js";
 import { getErrorMessage } from "../utils/format";
 
 export default function AuthPage({ mode }) {
@@ -155,4 +155,3 @@ export default function AuthPage({ mode }) {
     </main>
   );
 }
-
